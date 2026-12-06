@@ -1,0 +1,37 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; color: #f3ead6; background: #071018; font-family: Georgia, serif; }
+body { margin: 0; min-height: 100dvh; display: grid; place-items: center; }
+main { width: min(100vw, 177.7778dvh); aspect-ratio: 16 / 9; position: relative; overflow: hidden; }
+#stage { width: 1280px; height: 720px; position: relative; transform-origin: top left; }
+canvas { position: absolute; inset: 0; }
+header { position: absolute; top: 41px; left: 54px; pointer-events: none; text-shadow: 0 3px 18px #030c13; }
+h1 { margin: 0; font-size: 66px; font-weight: 400; letter-spacing: -.065em; line-height: .95; }
+header p, .eyebrow { margin: 13px 0; color: #edc695; font: 700 11px system-ui; letter-spacing: .35em; text-transform: uppercase; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid #f9d68f; outline-offset: 4px; }
+#sound { position: absolute; right: 35px; top: 30px; width: 44px; height: 40px; border: 1px solid #eee0bc52; background: #091725d9; border-radius: 50%; z-index: 2; }
+#hotspots { position: absolute; inset: 0; pointer-events: none; }
+.spot { pointer-events: auto; position: absolute; border: 1px solid transparent; background: transparent; border-radius: 46%; padding: 0; }
+.spot:hover, .spot:focus-visible { background: #ffcd7515; border-color: #ffdf9f99; box-shadow: 0 0 28px #ffbb5f55; z-index: 1; }
+.spot span { position: absolute; top: 50%; left: calc(100% + 9px); transform: translateY(-50%); white-space: nowrap; padding: 5px 10px; border: 1px solid #e9ba7366; border-radius: 3px; color: #ffe2ac; background: #111a23eb; font: 600 12px system-ui; opacity: .90; }
+.spot[aria-label="Lamp room"] span, .spot[aria-label="Logbook"] span { left: auto; right: calc(100% + 9px); }
+.spot[aria-label="Brass crank"] span { left: calc(100% + 29px); top: 20%; }
+.spot span::before { content: '◆'; color: #ffc576; margin-right: 6px; font-size: 8px; }
+.spot:hover span, .spot:focus-visible span { opacity: 1; }
+#dialogue, #inventory { position: absolute; left: 38px; right: 38px; border: 1px solid #a4845a68; background: linear-gradient(110deg,#121c26fa,#0b141ff5); box-shadow: 0 7px 24px #02080d88; }
+#dialogue { bottom: 83px; min-height: 85px; padding: 12px 22px; display: grid; grid-template-columns: 1fr 210px; align-items: center; gap: 24px; }
+#dialogue b { color: #f2c680; font: 700 11px system-ui; letter-spacing: .25em; }
+#line { margin: 5px 0 0; font-size: 21px; line-height: 1.18; }
+#narration { color: #c3c9c8; font-size: 15px; font-style: italic; border-left: 1px solid #91744e68; padding-left: 15px; }
+#inventory { bottom: 20px; height: 55px; display: flex; align-items: center; gap: 8px; padding: 5px 13px; }
+#inventory > b { font: 700 10px system-ui; text-transform: uppercase; letter-spacing: .23em; color: #dbb57f; margin: 0 11px 0 6px; }
+.item { height: 40px; min-width: 146px; padding: 0 11px; display: flex; align-items: center; gap: 9px; border: 1px solid #a4845a75; background: #25303b; border-radius: 4px; font-size: 15px; }
+.item img { width: 28px; height: 30px; }
+.item[aria-pressed="true"] { background: #58432d; border-color: #ffdb91; box-shadow: inset 0 0 10px #ffbc5840; }
+.item:disabled { opacity: .48; cursor: default; }
+.item:disabled span { font-style: italic; }
+#inventory small { margin-left: auto; color: #b9c4c7; font: 12px system-ui; }
+#win { position: absolute; top: 167px; left: 54px; width: 415px; padding: 22px 27px 25px; border: 1px solid #e6b7789c; background: linear-gradient(145deg,#232429f7,#151a24fa); box-shadow: 0 15px 55px #050b17a6; z-index: 2; }
+#win h2 { margin: 0; font-size: 41px; font-weight: 400; }
+#win p:not(.eyebrow) { margin: 9px 0 17px; font-size: 18px; }
+#again { border: 1px solid #ffdb9e; background: #e9bd81; color: #2d2020; border-radius: 3px; padding: 8px 15px; font-weight: bold; }

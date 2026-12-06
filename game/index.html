@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lanternlight — The Keeper's Last Night</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main aria-label="Lanternlight">
+    <div id="stage">
+      <canvas width="1280" height="720" aria-hidden="true"></canvas>
+      <header><h1>Lanternlight</h1><p>The Keeper’s Last Night</p></header>
+      <button id="sound" aria-label="Mute sound" title="Mute sound (M)" aria-pressed="false">◖))</button>
+      <div id="hotspots" aria-label="Island"></div>
+      <section id="dialogue" aria-live="polite">
+        <div><b>MARA</b><p id="line"></p></div>
+        <aside id="narration"></aside>
+      </section>
+      <section id="inventory" aria-label="Inventory"></section>
+      <section id="win" aria-labelledby="ending" hidden>
+        <p class="eyebrow">THE KEEPER’S LAST NIGHT</p>
+        <h2 id="ending">The light is back.</h2>
+        <p>The ships will see the rocks tonight.</p>
+        <button id="again">Play again</button>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./play.js"></script>
+</body>
+</html>
